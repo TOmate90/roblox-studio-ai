@@ -8,74 +8,141 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#100d20;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px;color:#c9a7ff;font-size:25px;font-weight:bold}
-main{max-width:850px;margin:35px auto;padding:20px}
-h1{text-align:center}
-p{text-align:center;color:#c9c3d8;line-height:1.6}
-textarea{width:100%;height:150px;padding:15px;border-radius:12px;background:#211b36;color:white;border:2px solid #7655b9;font-size:16px}
-button{padding:14px 22px;background:#9564ed;color:white;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:12px}
-#scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:25px}
-.scene{background:#211b36;border:1px solid #7655b9;border-radius:12px;padding:16px}
-.scene h3{color:#c9a7ff}
-.scene p{text-align:left;overflow-wrap:anywhere}
-.time{color:#a99acb;font-size:13px}
+header{text-align:center;padding:25px;color:#c9a7ff;font-size:26px;font-weight:bold}
+main{max-width:850px;margin:25px auto;padding:20px}
+h1,h2{text-align:center}
+p{color:#c9c3d8;line-height:1.6}
+.panel{background:#211b36;border:1px solid #7655b9;padding:18px;border-radius:14px;margin:18px 0}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #7655b9;background:#171329;color:white;font-size:16px;margin:8px 0 15px}
+button{padding:14px 20px;background:#9564ed;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+#characters{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.character{background:#171329;padding:15px;border-radius:12px;border:1px solid #7655b9}
+.avatar{font-size:65px;text-align:center;padding:10px}
+#scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.scene{background:#211b36;padding:15px;border-radius:12px}
+label{color:#d7c2ff}
 </style>
 </head>
 <body>
 <header>🎬 Roblox Studio AI</header>
 <main>
-<h1>Crée ton film Roblox avec l'IA !</h1>
-<p>Raconte ton histoire et transforme-la en six scènes de dix secondes.</p>
+<h1>Crée ton film Roblox !</h1>
+<p style="text-align:center">Imagine ton histoire et crée tes personnages.</p>
 
-<textarea id="story" placeholder="Exemple : Une nouvelle fille arrive dans un lycée Roblox. Elle rencontre trois amis qui lui cachent un secret..."></textarea>
+<section class="panel">
+<h2>👤 Créateur de personnages</h2>
 
-<br>
+<label>Prénom</label>
+<input id="name" placeholder="Exemple : Emma">
+
+<label>Type de personnage</label>
+<select id="type">
+<option>Fille</option>
+<option>Garçon</option>
+</select>
+
+<label>Coiffure</label>
+<select id="hair">
+<option>Cheveux longs bruns</option>
+<option>Cheveux blonds</option>
+<option>Cheveux noirs</option>
+<option>Cheveux courts</option>
+<option>Cheveux roux</option>
+</select>
+
+<label>Vêtements</label>
+<select id="clothes">
+<option>Pull rose et jean</option>
+<option>Hoodie noir et jean</option>
+<option>Tenue scolaire</option>
+<option>Veste et pantalon</option>
+<option>Robe colorée</option>
+</select>
+
+<label>Rôle dans l'histoire</label>
+<select id="role">
+<option>Personnage principal</option>
+<option>Meilleur ami(e)</option>
+<option>Rival(e)</option>
+<option>Frère ou sœur</option>
+<option>Autre</option>
+</select>
+
+<button onclick="addCharacter()">Ajouter mon personnage</button>
+<div id="characters"></div>
+</section>
+
+<section class="panel">
+<h2>✍️ Mon histoire</h2>
+<textarea id="story" rows="5" placeholder="Raconte ton histoire Roblox ici..."></textarea>
 <button onclick="createScenes()">✨ Créer mes 6 scènes</button>
 <div id="scenes"></div>
+</section>
 </main>
 
 <script>
+const characters=[];
+
+function addCharacter(){
+ const name=document.getElementById("name").value.trim();
+ if(!name){alert("Ajoute un prénom !");return;}
+
+ const character={
+ name,
+ type:document.getElementById("type").value,
+ hair:document.getElementById("hair").value,
+ clothes:document.getElementById("clothes").value,
+ role:document.getElementById("role").value
+ };
+
+ characters.push(character);
+
+ const card=document.createElement("div");
+ card.className="character";
+
+ const avatar=document.createElement("div");
+ avatar.className="avatar";
+ avatar.textContent=character.type==="Fille"?"👩🏻":"👨🏻";
+
+ const details=document.createElement("p");
+ details.textContent=character.name+" — "+character.role+". "+character.hair+", "+character.clothes+".";
+
+ card.append(avatar,details);
+ document.getElementById("characters").append(card);
+ document.getElementById("name").value="";
+}
+
 function createScenes(){
  const story=document.getElementById("story").value.trim();
  const output=document.getElementById("scenes");
-
- if(!story){
-   output.innerHTML="<p>Écris d'abord ton histoire !</p>";
-   return;
- }
-
- const sentences=story.match(/[^.!?]+[.!?]?/g)||[story];
- const titles=[
-  "L'arrivée","La rencontre","Le mystère",
-  "Le conflit","La révélation","La conclusion"
- ];
-
  output.innerHTML="";
 
- for(let i=0;i<6;i++){
-   const part=sentences.slice(
-     Math.floor(i*sentences.length/6),
-     Math.floor((i+1)*sentences.length/6)
-   ).join(" ").trim();
+ if(!story){output.textContent="Écris ton histoire d'abord !";return;}
 
-   const sceneText=part||"Développe cette partie de ton histoire : "+titles[i];
+ const titles=["L'arrivée","La rencontre","Le mystère","Le conflit","La révélation","La conclusion"];
+ const sentences=story.match(/[^.!?]+[.!?]?/g)||[story];
 
-   const card=document.createElement("div");
-   card.className="scene";
+ titles.forEach((title,i)=>{
+  const part=sentences.slice(
+   Math.floor(i*sentences.length/6),
+   Math.floor((i+1)*sentences.length/6)
+  ).join(" ").trim();
 
-   const title=document.createElement("h3");
-   title.textContent="Scène "+(i+1)+" : "+titles[i];
+  const card=document.createElement("div");
+  card.className="scene";
 
-   const time=document.createElement("div");
-   time.className="time";
-   time.textContent="Durée : 10 secondes";
+  const heading=document.createElement("h3");
+  heading.textContent="Scène "+(i+1)+" : "+title;
 
-   const description=document.createElement("p");
-   description.textContent=sceneText;
+  const description=document.createElement("p");
+  description.textContent=part||"Développe la scène : "+title;
 
-   card.append(title,time,description);
-   output.appendChild(card);
- }
+  const time=document.createElement("small");
+  time.textContent="Durée : 10 secondes";
+
+  card.append(heading,description,time);
+  output.append(card);
+ });
 }
 </script>
 </body>
