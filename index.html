@@ -9,25 +9,36 @@
 *{box-sizing:border-box}
 body{margin:0;background:#100d20;color:white;font-family:Arial,sans-serif}
 header{text-align:center;padding:25px;color:#c9a7ff;font-size:26px;font-weight:bold}
-main{max-width:850px;margin:25px auto;padding:20px}
+main{max-width:900px;margin:25px auto;padding:20px}
 h1,h2{text-align:center}
 p{color:#c9c3d8;line-height:1.6}
 .panel{background:#211b36;border:1px solid #7655b9;padding:18px;border-radius:14px;margin:18px 0}
 input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #7655b9;background:#171329;color:white;font-size:16px;margin:8px 0 15px}
-button{padding:14px 20px;background:#9564ed;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
-#characters{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.character{background:#171329;padding:15px;border-radius:12px;border:1px solid #7655b9}
-.avatar{font-size:65px;text-align:center;padding:10px}
-#scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+button{padding:12px 17px;background:#9564ed;color:white;border:0;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;margin:6px 4px 6px 0}
+button:hover{background:#aa83f4}
+#characters,#scenes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.character{background:#171329;padding:15px;border-radius:12px;border:1px solid #7655b9;text-align:center}
+.avatar{height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px}
+.head{width:43px;height:43px;background:#f0c49d;border-radius:7px;position:relative;border:2px solid #d6a77e}
+.hair{position:absolute;top:-7px;left:-3px;width:45px;height:17px;border-radius:12px 12px 4px 4px}
+.face{position:absolute;top:17px;left:11px;font-size:13px;color:#302333}
+.body{width:52px;height:40px;background:#9564ed;border-radius:4px;position:relative;margin-top:3px}
+.arms{display:flex;gap:55px;margin-top:-38px;margin-bottom:3px}
+.arm{width:12px;height:37px;background:#f0c49d;border-radius:4px}
+.legs{display:flex;gap:7px;margin-top:3px}
+.leg{width:20px;height:32px;background:#34334c;border-radius:3px}
+.character p{font-size:14px}
+.delete{background:#a94365}
 .scene{background:#211b36;padding:15px;border-radius:12px}
 label{color:#d7c2ff}
+.small-note{font-size:13px;color:#b9aecb}
 </style>
 </head>
 <body>
 <header>🎬 Roblox Studio AI</header>
 <main>
 <h1>Crée ton film Roblox !</h1>
-<p style="text-align:center">Imagine ton histoire et crée tes personnages.</p>
+<p style="text-align:center">Imagine ton histoire et crée tous tes personnages.</p>
 
 <section class="panel">
 <h2>👤 Créateur de personnages</h2>
@@ -48,6 +59,17 @@ label{color:#d7c2ff}
 <option>Cheveux noirs</option>
 <option>Cheveux courts</option>
 <option>Cheveux roux</option>
+<option>Coupe au carré</option>
+<option>Cheveux bouclés</option>
+<option>Cheveux ondulés</option>
+<option>Couettes</option>
+<option>Queue de cheval</option>
+<option>Cheveux violets</option>
+<option>Cheveux roses</option>
+<option>Cheveux bleus</option>
+<option>Cheveux blancs</option>
+<option>Cheveux en bataille</option>
+<option>Crête</option>
 </select>
 
 <label>Vêtements</label>
@@ -57,6 +79,33 @@ label{color:#d7c2ff}
 <option>Tenue scolaire</option>
 <option>Veste et pantalon</option>
 <option>Robe colorée</option>
+<option>T-shirt blanc et jean</option>
+<option>Ensemble violet</option>
+<option>Survêtement sportif</option>
+<option>Tenue de soirée</option>
+<option>Tenue de détective</option>
+<option>Tenue de super-héros</option>
+<option>Pyjama</option>
+<option>Tenue d'été</option>
+<option>Veste en cuir</option>
+<option>Tenue de fantaisie</option>
+<option>Uniforme de travail</option>
+</select>
+
+<label>Accessoires</label>
+<select id="accessory">
+<option>Aucun</option>
+<option>Lunettes</option>
+<option>Casque audio</option>
+<option>Casquette</option>
+<option>Couronne</option>
+<option>Sac à dos</option>
+<option>Oreilles de chat</option>
+<option>Ailes</option>
+<option>Chapeau</option>
+<option>Masque</option>
+<option>Collier</option>
+<option>Bandeau</option>
 </select>
 
 <label>Rôle dans l'histoire</label>
@@ -65,10 +114,21 @@ label{color:#d7c2ff}
 <option>Meilleur ami(e)</option>
 <option>Rival(e)</option>
 <option>Frère ou sœur</option>
+<option>Maman ou papa</option>
+<option>Professeur</option>
+<option>Méchant(e)</option>
+<option>Héros ou héroïne</option>
+<option>Camarade de classe</option>
+<option>Personnage secondaire</option>
+<option>Détective</option>
+<option>Prince ou princesse</option>
 <option>Autre</option>
 </select>
 
-<button onclick="addCharacter()">Ajouter mon personnage</button>
+<button onclick="addCharacter()">➕ Ajouter mon personnage</button>
+<p class="small-note">Tu peux créer autant de personnages que tu veux !</p>
+<p id="saveMessage" class="small-note">Tes personnages sont sauvegardés automatiquement sur ce navigateur.</p>
+<h2>🌟 Mes personnages</h2>
 <div id="characters"></div>
 </section>
 
@@ -81,35 +141,165 @@ label{color:#d7c2ff}
 </main>
 
 <script>
-const characters=[];
+const STORAGE_KEY="robloxStudioAICharacters";
+let characters=[];
+
+const hairColors={
+"Cheveux longs bruns":"#633b27",
+"Cheveux blonds":"#f2ce55",
+"Cheveux noirs":"#25212b",
+"Cheveux courts":"#633b27",
+"Cheveux roux":"#c75a2d",
+"Coupe au carré":"#633b27",
+"Cheveux bouclés":"#633b27",
+"Cheveux ondulés":"#633b27",
+"Couettes":"#633b27",
+"Queue de cheval":"#633b27",
+"Cheveux violets":"#9254d6",
+"Cheveux roses":"#ef83bc",
+"Cheveux bleus":"#4d91df",
+"Cheveux blancs":"#eeeeee",
+"Cheveux en bataille":"#25212b",
+"Crête":"#25212b"
+};
+
+function getClothesColor(clothes){
+ if(clothes.includes("rose")) return "#e879b4";
+ if(clothes.includes("noir") || clothes.includes("cuir")) return "#292735";
+ if(clothes.includes("violet")) return "#9254d6";
+ if(clothes.includes("blanc")) return "#eeeeee";
+ if(clothes.includes("bleu") || clothes.includes("jean")) return "#456eae";
+ if(clothes.includes("rouge")) return "#c94c5b";
+ if(clothes.includes("vert")) return "#4d9b70";
+ if(clothes.includes("soirée")) return "#b54b91";
+ if(clothes.includes("fantaisie")) return "#a46be3";
+ return "#9564ed";
+}
+
+function saveCharacters(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));
+  document.getElementById("saveMessage").textContent=
+   "✅ Personnages sauvegardés automatiquement sur ce navigateur !";
+ }catch(error){
+  document.getElementById("saveMessage").textContent=
+   "La sauvegarde automatique n'a pas fonctionné sur ce navigateur.";
+ }
+}
+
+function createAvatar(character){
+ const avatar=document.createElement("div");
+ avatar.className="avatar";
+
+ const head=document.createElement("div");
+ head.className="head";
+
+ const hair=document.createElement("div");
+ hair.className="hair";
+ hair.style.background=hairColors[character.hair]||"#633b27";
+
+ const face=document.createElement("div");
+ face.className="face";
+ face.textContent="•‿•";
+ head.append(hair,face);
+
+ const body=document.createElement("div");
+ body.className="body";
+ body.style.background=getClothesColor(character.clothes);
+
+ const arms=document.createElement("div");
+ arms.className="arms";
+ const arm1=document.createElement("div");
+ arm1.className="arm";
+ const arm2=document.createElement("div");
+ arm2.className="arm";
+ arms.append(arm1,arm2);
+
+ const legs=document.createElement("div");
+ legs.className="legs";
+ const leg1=document.createElement("div");
+ leg1.className="leg";
+ const leg2=document.createElement("div");
+ leg2.className="leg";
+ legs.append(leg1,leg2);
+
+ avatar.append(head,body,arms,legs);
+ return avatar;
+}
+
+function renderCharacters(){
+ const container=document.getElementById("characters");
+ container.innerHTML="";
+
+ characters.forEach((character,index)=>{
+  const card=document.createElement("div");
+  card.className="character";
+
+  const avatar=createAvatar(character);
+  const title=document.createElement("h3");
+  title.textContent=character.name;
+
+  const details=document.createElement("p");
+  details.textContent=
+   character.type+" · "+character.role+" · "+character.hair+
+   " · "+character.clothes+" · "+character.accessory;
+
+  const remove=document.createElement("button");
+  remove.className="delete";
+  remove.textContent="Supprimer";
+  remove.onclick=()=>removeCharacter(index);
+
+  card.append(avatar,title,details,remove);
+  container.append(card);
+ });
+}
 
 function addCharacter(){
  const name=document.getElementById("name").value.trim();
- if(!name){alert("Ajoute un prénom !");return;}
+ if(!name){
+  alert("Ajoute un prénom !");
+  return;
+ }
 
  const character={
- name,
- type:document.getElementById("type").value,
- hair:document.getElementById("hair").value,
- clothes:document.getElementById("clothes").value,
- role:document.getElementById("role").value
+  name,
+  type:document.getElementById("type").value,
+  hair:document.getElementById("hair").value,
+  clothes:document.getElementById("clothes").value,
+  accessory:document.getElementById("accessory").value,
+  role:document.getElementById("role").value
  };
 
  characters.push(character);
-
- const card=document.createElement("div");
- card.className="character";
-
- const avatar=document.createElement("div");
- avatar.className="avatar";
- avatar.textContent=character.type==="Fille"?"👩🏻":"👨🏻";
-
- const details=document.createElement("p");
- details.textContent=character.name+" — "+character.role+". "+character.hair+", "+character.clothes+".";
-
- card.append(avatar,details);
- document.getElementById("characters").append(card);
+ saveCharacters();
+ renderCharacters();
  document.getElementById("name").value="";
+}
+
+function removeCharacter(index){
+ if(!confirm("Supprimer ce personnage ?")) return;
+ characters.splice(index,1);
+ saveCharacters();
+ renderCharacters();
+}
+
+function loadCharacters(){
+ try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(Array.isArray(parsed)){
+    characters=parsed.filter(c=>
+     c && typeof c.name==="string" &&
+     typeof c.hair==="string" &&
+     typeof c.clothes==="string"
+    );
+   }
+  }
+ }catch(error){
+  characters=[];
+ }
+ renderCharacters();
 }
 
 function createScenes(){
@@ -117,7 +307,10 @@ function createScenes(){
  const output=document.getElementById("scenes");
  output.innerHTML="";
 
- if(!story){output.textContent="Écris ton histoire d'abord !";return;}
+ if(!story){
+  output.textContent="Écris ton histoire d'abord !";
+  return;
+ }
 
  const titles=["L'arrivée","La rencontre","Le mystère","Le conflit","La révélation","La conclusion"];
  const sentences=story.match(/[^.!?]+[.!?]?/g)||[story];
@@ -138,12 +331,14 @@ function createScenes(){
   description.textContent=part||"Développe la scène : "+title;
 
   const time=document.createElement("small");
-  time.textContent="Durée : 10 secondes";
+  time.textContent="Durée prévue : 10 secondes";
 
   card.append(heading,description,time);
   output.append(card);
  });
 }
+
+loadCharacters();
 </script>
 </body>
 </html>
