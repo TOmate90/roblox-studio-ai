@@ -26,21 +26,117 @@ label{color:#d7c2ff}
 .note{font-size:13px;color:#b9aecb}
 .scene h3{color:#c9a7ff}
 .delete{background:#a94365}
-.avatar{height:190px;width:150px;margin:8px auto 15px;position:relative}
-.avatar .hair{position:absolute;top:10px;left:43px;width:64px;height:24px;border-radius:12px 12px 3px 3px;background:#633b25;z-index:3}
-.avatar .head{position:absolute;top:25px;left:47px;width:56px;height:55px;background:#f2c69f;border:3px solid #302039;border-radius:9px;z-index:2}
-.avatar .face{position:absolute;top:43px;left:55px;width:40px;text-align:center;font-size:17px;z-index:4}
-.avatar .body{position:absolute;top:84px;left:42px;width:66px;height:52px;background:#e66c9a;border:3px solid #302039;border-radius:7px;z-index:2}
-.avatar .arm{position:absolute;top:88px;width:18px;height:48px;background:#f2c69f;border:3px solid #302039;border-radius:5px}
-.avatar .arm.left{left:22px}
-.avatar .arm.right{right:22px}
-.avatar .leg{position:absolute;top:132px;width:26px;height:38px;background:#344d85;border:3px solid #302039;border-radius:4px;z-index:1}
+
+.avatar{
+  height:205px;
+  width:170px;
+  margin:8px auto 15px;
+  position:relative;
+  filter:drop-shadow(0 5px 3px #0005);
+}
+.avatar .hair{
+  position:absolute;
+  top:9px;
+  left:48px;
+  width:68px;
+  height:27px;
+  border:3px solid #302039;
+  border-radius:12px 12px 3px 3px;
+  background:#633b25;
+  z-index:3;
+}
+.avatar .hair:before,
+.avatar .hair:after{
+  content:"";
+  position:absolute;
+  top:13px;
+  width:13px;
+  height:43px;
+  background:inherit;
+  border:3px solid #302039;
+}
+.avatar .hair:before{
+  left:-5px;
+  border-radius:5px 3px 8px 8px;
+}
+.avatar .hair:after{
+  right:-5px;
+  border-radius:3px 5px 8px 8px;
+}
+.avatar .head{
+  position:absolute;
+  top:25px;
+  left:50px;
+  width:64px;
+  height:61px;
+  background:#f2c69f;
+  border:3px solid #302039;
+  border-radius:7px;
+  z-index:2;
+  box-shadow:inset 0 -5px 0 #0000000c;
+}
+.avatar .face{
+  position:absolute;
+  top:44px;
+  left:56px;
+  width:52px;
+  text-align:center;
+  font-size:19px;
+  z-index:4;
+}
+.avatar .body{
+  position:absolute;
+  top:89px;
+  left:43px;
+  width:78px;
+  height:59px;
+  background:#e66c9a;
+  border:3px solid #302039;
+  border-radius:5px;
+  z-index:2;
+}
+.avatar .arm{
+  position:absolute;
+  top:94px;
+  width:20px;
+  height:54px;
+  background:#f2c69f;
+  border:3px solid #302039;
+  border-radius:5px;
+}
+.avatar .arm.left{left:21px}
+.avatar .arm.right{right:21px}
+.avatar .leg{
+  position:absolute;
+  top:145px;
+  width:31px;
+  height:39px;
+  background:#344d85;
+  border:3px solid #302039;
+  border-radius:4px;
+  z-index:1;
+}
 .avatar .leg.left{left:43px}
-.avatar .leg.right{left:81px}
-.avatar .shoe{position:absolute;top:163px;width:32px;height:15px;background:#eeeeee;border:3px solid #302039;border-radius:5px;z-index:2}
+.avatar .leg.right{left:90px}
+.avatar .shoe{
+  position:absolute;
+  top:176px;
+  width:37px;
+  height:17px;
+  background:#eee;
+  border:3px solid #302039;
+  border-radius:5px;
+  z-index:2;
+}
 .avatar .shoe.left{left:38px}
-.avatar .shoe.right{left:80px}
-.avatar .accessory{position:absolute;top:3px;right:5px;font-size:25px;z-index:5}
+.avatar .shoe.right{left:87px}
+.avatar .accessory{
+  position:absolute;
+  top:0;
+  right:4px;
+  font-size:26px;
+  z-index:5;
+}
 .character h3{margin:5px}
 </style>
 </head>
@@ -223,41 +319,74 @@ function shoeColor(shoes){
  return "#eeeeee";
 }
 
+
 function createAvatar(c){
- const avatar=document.createElement("div");
- avatar.className="avatar";
- const hair=document.createElement("div");
- hair.className="hair";
- hair.style.background=hairColor(c.hair||"");
- const head=document.createElement("div");
- head.className="head";
- const face=document.createElement("div");
- face.className="face";
- face.textContent=c.face||"😊";
- const body=document.createElement("div");
- body.className="body";
- body.style.background=clothesColor(c.clothes||"");
- const arm1=document.createElement("div");
- arm1.className="arm left";
- const arm2=document.createElement("div");
- arm2.className="arm right";
- const leg1=document.createElement("div");
- leg1.className="leg left";
- const leg2=document.createElement("div");
- leg2.className="leg right";
- const shoe1=document.createElement("div");
- shoe1.className="shoe left";
- const shoe2=document.createElement("div");
- shoe2.className="shoe right";
- const color=shoeColor(c.shoes);
- shoe1.style.background=color;
- shoe2.style.background=color;
- avatar.append(hair,head,face,body,arm1,arm2,leg1,leg2,shoe1,shoe2);
- if(c.accessory && c.accessory!=="Aucun"){
-  const accessory=document.createElement("div");
-  accessory.className="accessory";
-  accessory.textContent=c.accessory.split(" ")[0];
-  avatar.append(accessory);
+  const avatar=document.createElement("div");
+  avatar.className="avatar";
+
+  const hair=document.createElement("div");
+  hair.className="hair";
+  hair.style.background=hairColor(c.hair||"");
+
+  const h=normalize(c.hair||"");
+  if(h.includes("court")){
+    hair.style.height="19px";
+    hair.style.borderRadius="10px 10px 2px 2px";
+  }
+  if(h.includes("boucle")){
+    hair.style.borderRadius="15px 15px 5px 5px";
+    hair.style.height="32px";
+  }
+  if(h.includes("couettes")){
+    hair.style.height="18px";
+    hair.style.borderRadius="10px";
+  }
+
+  const head=document.createElement("div");
+  head.className="head";
+
+  const face=document.createElement("div");
+  face.className="face";
+  face.textContent=c.face||"😊";
+
+  const body=document.createElement("div");
+  body.className="body";
+  body.style.background=clothesColor(c.clothes||"");
+
+  const arm1=document.createElement("div");
+  arm1.className="arm left";
+  const arm2=document.createElement("div");
+  arm2.className="arm right";
+
+  const leg1=document.createElement("div");
+  leg1.className="leg left";
+  const leg2=document.createElement("div");
+  leg2.className="leg right";
+
+  const shoe1=document.createElement("div");
+  shoe1.className="shoe left";
+  const shoe2=document.createElement("div");
+  shoe2.className="shoe right";
+
+  const color=shoeColor(c.shoes);
+  shoe1.style.background=color;
+  shoe2.style.background=color;
+
+  avatar.append(
+    hair,head,face,body,
+    arm1,arm2,leg1,leg2,shoe1,shoe2
+  );
+
+  if(c.accessory && c.accessory!=="Aucun"){
+    const accessory=document.createElement("div");
+    accessory.className="accessory";
+    accessory.textContent=c.accessory.split(" ")[0];
+    avatar.append(accessory);
+  }
+
+  return avatar;
+}
+
  }
  return avatar;
 }
